@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Job Application Tracker</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Job Tracker</h1>
+      <a href="#" id="open-options" title="Settings">⚙</a>
+    </header>
+
+    <nav class="tabs">
+      <button type="button" class="tab active" data-tab="apps">Applications</button>
+      <button type="button" class="tab" data-tab="resumes">Resumes</button>
+    </nav>
+
+    <section id="tab-apps" class="panel active">
+      <form id="app-form" class="card">
+        <h2 id="form-title">Add application</h2>
+        <input type="hidden" id="app-id" />
+        <label>Company<input id="app-company" required /></label>
+        <label>Role<input id="app-role" required /></label>
+        <label>URL<input id="app-url" type="url" placeholder="https://..." /></label>
+        <label>Applied<input id="app-applied" type="date" /></label>
+        <label>Resume
+          <select id="app-resume"><option value="">— None —</option></select>
+        </label>
+        <label>Status
+          <select id="app-status"></select>
+        </label>
+        <label>Notes<textarea id="app-notes" rows="2"></textarea></label>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Save</button>
+          <button type="button" id="fill-page" class="btn">From current tab</button>
+          <button type="button" id="cancel-edit" class="btn hidden">Cancel</button>
+        </div>
+      </form>
+      <ul id="app-list" class="list"></ul>
+    </section>
+
+    <section id="tab-resumes" class="panel">
+      <form id="resume-form" class="card">
+        <h2>Upload resume</h2>
+        <label>Label (optional)<input id="resume-label" placeholder="e.g. SWE v3 — May 2026" /></label>
+        <label>File<input id="resume-file" type="file" accept=".pdf,.doc,.docx,.txt" required /></label>
+        <button type="submit" class="btn primary">Upload</button>
+      </form>
+      <ul id="resume-list" class="list"></ul>
+    </section>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

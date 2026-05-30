@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Job Application Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Job Application Dashboard</h1>
+        <p class="subtitle">Applications are saved automatically when you apply on LinkedIn and other job sites.</p>
+      </div>
+      <button type="button" id="open-settings" class="btn">Settings</button>
+    </header>
+
+    <nav class="tabs">
+      <button type="button" class="tab active" data-tab="all">All applications</button>
+      <button type="button" class="tab" data-tab="status">By status</button>
+      <button type="button" class="tab" data-tab="resumes">Resumes</button>
+    </nav>
+
+    <section id="panel-all" class="panel active">
+      <div id="stats" class="stats"></div>
+      <ul id="app-list-all" class="app-list"></ul>
+    </section>
+
+    <section id="panel-status" class="panel">
+      <div class="status-filters" id="status-filters"></div>
+      <ul id="app-list-status" class="app-list"></ul>
+    </section>
+
+    <section id="panel-resumes" class="panel">
+      <form id="resume-form" class="card">
+        <h2>Upload resume (backup)</h2>
+        <p class="hint">Resumes are also captured automatically when you upload them during an application.</p>
+        <label>Label<input id="resume-label" placeholder="e.g. SWE v3" /></label>
+        <label>File<input id="resume-file" type="file" accept=".pdf,.doc,.docx" required /></label>
+        <button type="submit" class="btn primary">Upload</button>
+      </form>
+      <ul id="resume-list" class="app-list"></ul>
+    </section>
+
+    <dialog id="edit-dialog">
+      <form id="edit-form" method="dialog">
+        <h2>Edit application</h2>
+        <input type="hidden" id="edit-id" />
+        <label>Company<input id="edit-company" required /></label>
+        <label>Role<input id="edit-role" required /></label>
+        <label>Portal<input id="edit-portal" readonly /></label>
+        <label>URL<input id="edit-url" type="url" /></label>
+        <label>Applied<input id="edit-applied" type="date" /></label>
+        <label>Resume<select id="edit-resume"><option value="">— None —</option></select></label>
+        <label>Status<select id="edit-status"></select></label>
+        <label>Notes<textarea id="edit-notes" rows="3"></textarea></label>
+        <div class="dialog-actions">
+          <button type="submit" class="btn primary">Save</button>
+          <button type="button" id="edit-cancel" class="btn">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="dashboard.js"></script>
+  </body>
+</html>
